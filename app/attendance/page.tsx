@@ -147,6 +147,7 @@ function AttendanceContent() {
   const [holidayModalOpen, setHolidayModalOpen] = useState(false);
   const [selectedHolidayDate, setSelectedHolidayDate] = useState<string | null>(null);
   const [printModalOpen, setPrintModalOpen] = useState(false);
+  const [printAllMode, setPrintAllMode] = useState(false);
   const [applyLeaveModalOpen, setApplyLeaveModalOpen] = useState(false);
   const [leaveRequestsModalOpen, setLeaveRequestsModalOpen] = useState(false);
   const [pendingLeaveCount, setPendingLeaveCount] = useState(0);
@@ -841,7 +842,10 @@ function AttendanceContent() {
               {/* Print Penalty Report Button */}
               <button
                 type="button"
-                onClick={() => setPrintModalOpen(true)}
+                onClick={() => {
+                  setPrintAllMode(false);
+                  setPrintModalOpen(true);
+                }}
                 disabled={loading || !monthlyData || !selectedUserId}
                 className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-white bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-700 transition-colors disabled:opacity-50"
                 title={canViewFines ? "Open and print penalty report" : "Open and print attendance report"}
@@ -849,6 +853,21 @@ function AttendanceContent() {
                 <Printer className="w-4 h-4 text-indigo-500 dark:text-indigo-400" />
                 Print Report
               </button>
+
+              {isCompanyAdminOrManager && employees.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setPrintAllMode(true);
+                    setPrintModalOpen(true);
+                  }}
+                  className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-white bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-700 transition-colors"
+                  title="Print all employees' attendance reports at once"
+                >
+                  <Users className="w-4 h-4 text-indigo-500 dark:text-indigo-400" />
+                  Print All ({employees.length})
+                </button>
+              )}
 
               {/* Admin Shift & Holiday Actions */}
               {isCompanyAdminOrManager && (
@@ -2008,7 +2027,10 @@ function AttendanceContent() {
 
       <AttendancePrintModal
         isOpen={printModalOpen}
-        onClose={() => setPrintModalOpen(false)}
+        onClose={() => {
+          setPrintModalOpen(false);
+          setPrintAllMode(false);
+        }}
         data={
           monthlyData && liveSummary
             ? {
@@ -2019,6 +2041,10 @@ function AttendanceContent() {
         }
         enableLatePenalty={enableLatePenalty && canViewFines}
         isManagerOrAdmin={canViewFines}
+        allEmployees={isCompanyAdminOrManager ? employees : []}
+        year={currentYear}
+        month={currentMonth}
+        initialPrintAll={printAllMode}
       />
 
       <LateCheckInModal
