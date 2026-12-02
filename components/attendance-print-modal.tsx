@@ -524,8 +524,7 @@ export function AttendancePrintModal({
                 {reportsToRender.map((report, index) => {
                   const { employee, year, month, summary, records } = report;
                   const reportMonthName = MONTH_NAMES[month - 1] || `Month ${month}`;
-                  const showPenalty =
-                    isManagerOrAdmin && (enableLatePenalty ?? report.enableLatePenalty ?? false);
+                  const showPenalty = isManagerOrAdmin;
                   const showOvertime = isManagerOrAdmin;
                   const companyName = employee?.company?.name || "Company Workplace";
                   const shiftName = employee?.shift?.name || "Standard Shift";
