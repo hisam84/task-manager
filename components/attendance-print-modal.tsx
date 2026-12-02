@@ -204,6 +204,8 @@ export function AttendancePrintModal({
             }
             * {
               box-sizing: border-box;
+              -webkit-print-color-adjust: exact !important;
+              print-color-adjust: exact !important;
             }
             html, body {
               background: #ffffff;
@@ -674,17 +676,36 @@ export function AttendancePrintModal({
                             const isOverridden = Boolean(
                               r.isHolidayOverridden || (!isHoliday && r.status !== "HOLIDAY" && r.holidayName)
                             );
+                            const statusColor =
+                              r.status === "ABSENT"
+                                ? "#dc2626"
+                                : r.status === "LATE"
+                                ? "#d97706"
+                                : r.status === "LEAVE"
+                                ? "#2563eb"
+                                : r.status === "HOLIDAY"
+                                ? "#0d9488"
+                                : r.status === "WEEKEND"
+                                ? "#4b5563"
+                                : "#000000";
 
                             return (
                               <tr key={r.date}>
                                 <td className="border border-black py-0.5 px-1.5 whitespace-nowrap">
                                   {String(r.day).padStart(2, "0")} {reportMonthName.slice(0, 3)}, {dayName}
                                   {r.holidayName && (
-                                    <span> ({r.holidayName}{isOverridden ? " - Overridden" : ""})</span>
+                                    <span style={{ color: "#0d9488", fontWeight: 600 }}>
+                                      {" "}({r.holidayName}{isOverridden ? " - Overridden" : ""})
+                                    </span>
                                   )}
-                                  {!r.holidayName && isLeave && <span> (Leave)</span>}
+                                  {!r.holidayName && isLeave && (
+                                    <span style={{ color: "#2563eb", fontWeight: 600 }}> (Leave)</span>
+                                  )}
                                 </td>
-                                <td className="border border-black py-0.5 px-1.5 text-center whitespace-nowrap">
+                                <td
+                                  className="border border-black py-0.5 px-1.5 text-center whitespace-nowrap font-bold"
+                                  style={{ color: statusColor }}
+                                >
                                   {r.status}
                                 </td>
                                 <td className="border border-black py-0.5 px-1.5 text-center whitespace-nowrap">
