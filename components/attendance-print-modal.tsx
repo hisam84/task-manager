@@ -603,6 +603,13 @@ export function AttendancePrintModal({
                             <th className="border border-black py-0.5 px-1.5 text-center font-bold" style={{ color: "#0d9488" }}>Holiday</th>
                             <th className="border border-black py-0.5 px-1.5 text-center font-bold" style={{ color: "#dc2626" }}>Absent</th>
                             <th className="border border-black py-0.5 px-1.5 text-center font-bold" style={{ color: "#d97706" }}>Late Present</th>
+                            <th className="border border-black py-0.5 px-1.5 text-center font-bold">Total Late Time</th>
+                            {showOvertime && (
+                              <th className="border border-black py-0.5 px-1.5 text-center font-bold">Overtime</th>
+                            )}
+                            {showPenalty && (
+                              <th className="border border-black py-0.5 px-1.5 text-center font-bold">Penalty Amount</th>
+                            )}
                           </tr>
                         </thead>
                         <tbody>
@@ -624,6 +631,19 @@ export function AttendancePrintModal({
                             <td className="border border-black py-0.5 px-1.5 text-center font-bold" style={{ color: "#d97706" }}>
                               {summary.lateCount}
                             </td>
+                            <td className="border border-black py-0.5 px-1.5 text-center font-bold">
+                              {summary.totalLateMinutes}m
+                            </td>
+                            {showOvertime && (
+                              <td className="border border-black py-0.5 px-1.5 text-center font-bold">
+                                {formatMinutes(summary.totalOvertimeMinutes)}
+                              </td>
+                            )}
+                            {showPenalty && (
+                              <td className="border border-black py-0.5 px-1.5 text-center font-bold">
+                                BDT {summary.totalLatePenalty}
+                              </td>
+                            )}
                           </tr>
                         </tbody>
                       </table>
