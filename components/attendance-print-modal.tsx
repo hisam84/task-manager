@@ -597,37 +597,33 @@ export function AttendancePrintModal({
                         <thead>
                           <tr>
                             <th className="border border-black py-0.5 px-1.5 text-center font-bold">Total Days</th>
+                            <th className="border border-black py-0.5 px-1.5 text-center font-bold">Working Days</th>
                             <th className="border border-black py-0.5 px-1.5 text-center font-bold">Present</th>
-                            <th className="border border-black py-0.5 px-1.5 text-center font-bold">Late Days</th>
-                            <th className="border border-black py-0.5 px-1.5 text-center font-bold">Late Time</th>
-                            {showPenalty && (
-                              <th className="border border-black py-0.5 px-1.5 text-center font-bold">Penalty Total</th>
-                            )}
-                            {showOvertime && (
-                              <th className="border border-black py-0.5 px-1.5 text-center font-bold">Overtime</th>
-                            )}
-                            <th className="border border-black py-0.5 px-1.5 text-center font-bold">Holidays</th>
-                            <th className="border border-black py-0.5 px-1.5 text-center font-bold">Leaves</th>
+                            <th className="border border-black py-0.5 px-1.5 text-center font-bold" style={{ color: "#2563eb" }}>Leave</th>
+                            <th className="border border-black py-0.5 px-1.5 text-center font-bold" style={{ color: "#0d9488" }}>Holiday</th>
+                            <th className="border border-black py-0.5 px-1.5 text-center font-bold" style={{ color: "#dc2626" }}>Absent</th>
+                            <th className="border border-black py-0.5 px-1.5 text-center font-bold" style={{ color: "#d97706" }}>Late Present</th>
                           </tr>
                         </thead>
                         <tbody>
                           <tr>
                             <td className="border border-black py-0.5 px-1.5 text-center font-bold">{summary.totalDays}</td>
+                            <td className="border border-black py-0.5 px-1.5 text-center font-bold">
+                              {Math.max(0, summary.totalDays - (summary.holidayCount || 0) - (summary.weekendCount || 0))}
+                            </td>
                             <td className="border border-black py-0.5 px-1.5 text-center font-bold">{summary.presentCount}</td>
-                            <td className="border border-black py-0.5 px-1.5 text-center font-bold">{summary.lateCount}</td>
-                            <td className="border border-black py-0.5 px-1.5 text-center font-bold">{summary.totalLateMinutes}m</td>
-                            {showPenalty && (
-                              <td className="border border-black py-0.5 px-1.5 text-center font-bold">
-                                BDT {summary.totalLatePenalty}
-                              </td>
-                            )}
-                            {showOvertime && (
-                              <td className="border border-black py-0.5 px-1.5 text-center font-bold">
-                                {formatMinutes(summary.totalOvertimeMinutes)}
-                              </td>
-                            )}
-                            <td className="border border-black py-0.5 px-1.5 text-center font-bold">{summary.holidayCount}</td>
-                            <td className="border border-black py-0.5 px-1.5 text-center font-bold">{summary.leaveCount || 0}</td>
+                            <td className="border border-black py-0.5 px-1.5 text-center font-bold" style={{ color: "#2563eb" }}>
+                              {summary.leaveCount || 0}
+                            </td>
+                            <td className="border border-black py-0.5 px-1.5 text-center font-bold" style={{ color: "#0d9488" }}>
+                              {(summary.holidayCount || 0) + (summary.weekendCount || 0)}
+                            </td>
+                            <td className="border border-black py-0.5 px-1.5 text-center font-bold" style={{ color: "#dc2626" }}>
+                              {summary.absentCount || 0}
+                            </td>
+                            <td className="border border-black py-0.5 px-1.5 text-center font-bold" style={{ color: "#d97706" }}>
+                              {summary.lateCount}
+                            </td>
                           </tr>
                         </tbody>
                       </table>
